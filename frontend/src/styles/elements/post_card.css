@@ -1,0 +1,190 @@
+@import '../_vars.css';
+
+
+.post_card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1.5px solid rgba(78,114,98,0.35);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04);
+  padding: 16px;
+  margin: 14px 0 20px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.post_card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 12px 28px rgba(0,0,0,0.05);
+}
+
+.post_card .header,
+.post_card .content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+.post_card .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* extra_data */
+
+.post_card .extra_data {
+    position: relative;
+    display: flex;
+    align-items: end;
+    font-size: 12px;
+}
+
+.post_card .delimiter {
+    margin: 0 5px;
+}
+
+.post_card .button_container {
+    display: flex;
+    justify-content: space-between;
+    min-width: 130px;
+}
+
+.post_card .button_container .count {
+    position: relative;
+    top: -3px;
+    display: inline-block;
+    min-width: 20px;
+    text-align: end;
+}
+
+/* user_icon */
+
+.post_card .user_icon_container {
+    flex-direction: row;
+    align-items: end;
+}
+
+.post_card .user_icon_container .user_icon_role_outer {
+    margin-right: 3px;
+}
+
+.post_card .user_icon_container .user_icon_outer {
+    width: 40px;
+    height: 40px;
+}
+
+.post_card .title {
+    font-size: 26px;
+    color: var(--dark-green-color);
+}
+
+.post_card:hover .title {
+    color: var(--green-color);
+}
+
+/* comment_card */
+
+.comment_card .post_images_container {
+    margin-top: 5px;
+}
+
+.post_card .button_container.for_comment {
+    min-width: 130px;
+}
+
+.post_card .button_container.for_comment.without_delete {
+    min-width: 105px;
+}
+
+/* replied_comment */
+
+.replied_comment_outer {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    width: 45vw;
+}
+
+.replied_comment_outer .icon {
+    font-size: 18px;
+    color: var(--dark-green-color);
+}
+
+.replied_comment_outer .delete:hover {
+    color: var(--green-color);
+}
+
+.replied_comment {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--dark-green-color);
+}
+
+.replied_comment .login {
+    margin-bottom: 5px;
+    color: var(--dark-green-color);
+}
+
+.replied_comment .content {
+    white-space: pre-wrap;
+    -webkit-line-clamp: 1; 
+    display: -webkit-box; 
+    -webkit-box-orient: vertical; 
+    overflow: hidden;
+}
+
+
+
+
+.user_card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1.5px solid rgba(78,114,98,0.35);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04);
+  padding: 16px;
+  margin: 14px 0 20px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.user_card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 12px 28px rgba(0,0,0,0.05);
+}
+
+
+
+/* === FIX: remove gray borders inside post card === */
+.post_card .header,
+.post_card .content {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* === FIX: center user card contents === */
+.user_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.user_card img,
+.user_card .user_avatar {
+  display: block;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.user_card button,
+.user_card .button {
+  margin-top: 10px;
+  align-self: center;
+}

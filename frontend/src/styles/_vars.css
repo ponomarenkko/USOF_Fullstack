@@ -1,0 +1,24 @@
+:root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --text: #111111;
+    --muted: #666666;
+    --ring: #111111;
+
+    --primary-600: #111111;
+    --primary-500: #222222;
+    --primary-400: #444444;
+
+    --role-green: #5cc9f5;
+
+    --white-color: #ffffff;
+    --black-color: #111111;
+    --grey-color: var(--muted);
+    --off-white-color: #f5f5f5;
+
+    --light-green-color: #eaf7fe;
+    --dark-green-color: var(--role-green);
+    --green-color: var(--role-green);
+    --maroon-color: #800000;
+}

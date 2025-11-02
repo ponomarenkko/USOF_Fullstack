@@ -1,0 +1,137 @@
+@import '../_vars.css';
+
+/* search_input */
+
+.search_input {
+    box-sizing: border-box;
+    width: 45vw;
+    height: 35px;
+    padding: 0 20px;
+    background-color: white;
+    border: 1px solid var(--black-color);
+    border-radius: 40px;
+    font-size: 14px;
+    color: inherit;
+}
+
+.search_input::placeholder {
+    font-size: 14px;
+    color: var(--grey-color);
+}
+
+.search_input:focus {
+    outline: none !important;
+    border: 2px solid var(--dark-green-color);
+}
+
+/* order_by */
+
+.order_by {
+    display: inline-block;
+    width: 100px;
+    margin-left: 10px;
+}
+
+.order_by__control {
+    background-color: white !important;
+    border: 1px solid var(--black-color) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.order_by__control--is-focused {
+    border: 2px solid var(--dark-green-color) !important;
+}
+
+.order_by__indicator {
+    color: var(--dark-green-color) !important;
+}
+
+.order_by__menu {
+    top: 33px !important;
+}
+
+.order_by__option--is-focused {
+    background-color: var(--light-green-color) !important;
+    color: var(--black-color) !important;
+}
+
+.order_by__option--is-selected {
+    background-color: var(--dark-green-color) !important;
+    color: white !important;
+}
+
+/* status */
+
+.status_checkbox {
+    opacity: 0;
+}
+
+.status_label::before {
+    position: relative;
+    left: -5px;
+    top: 2px;
+    content: "\00A0";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: 1px solid var(--dark-green-color);
+    background-color: var(--light-green-color);
+    text-align: center;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: bold;
+    color: var(--dark-green-color);
+}
+
+.status_checkbox:checked + .status_label::before {
+    content: '✓';
+}
+
+/* category_filter */
+
+.category_filter .categories_container {
+    width: 45vw;
+}
+
+.category_filter {
+    position: relative;
+}
+
+.category_filter .delete_category {
+    position: relative;
+    top: 1px;
+    display: inline;
+    padding-left: 3px;
+}
+
+.category_filter .options_container {
+    position: absolute;
+    z-index: 100;
+    box-sizing: border-box;
+    overflow: hidden;
+    width: 45vw;
+    border-radius: 5px;
+    border: 1px solid var(--dark-green-color);
+    background-color: white;
+}
+
+.category_filter .options {
+    padding: 0 7px;
+    box-sizing: border-box;
+    line-height: 30px;
+    cursor: pointer;
+}
+
+.category_filter .options:not(:nth-last-of-type(1)) {
+    border-bottom: 1px solid var(--green-color);
+}
+
+.category_filter .options:hover {
+    background-color: var(--light-green-color);
+}
+
+.category_filter .search_input:not(:focus) + .options_container:not(:hover) {
+    display: none;
+}
+

@@ -1,0 +1,249 @@
+/* === Light Theme (global) === */
+html, body { background-color: var(--bg); color: var(--text); margin: 0; }
+header { background-color: var(--bg) !important; color: var(--text) !important; }
+a { color: #0645ad; } a:hover { color: #0b63c7; }
+.card, .post_card, .comment_card, .user_card, .post_comments_outer,
+.post_page .post_images_outer, .post_comments_outer .comment_card,
+.user_form, .post_card .content, .post_card .header {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-radius: 8px; box-shadow: none; border: 1px solid #eaeaea;
+}
+input, select, textarea {
+  background-color: var(--surface-2) !important; color: var(--text) !important;
+  border: 1px solid #ccc !important; border-radius: 6px; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: #222 !important; box-shadow: 0 0 0 3px rgba(0,0,0,0.05); }
+.button {
+  border: 2px solid var(--primary-600) !important; border-radius: 40px;
+  background-color: var(--primary-600) !important; padding: 8px 18px;
+  font-family: inherit; font-size: 12px; text-transform: uppercase;
+  color: #ffffff !important; cursor: pointer; transition: transform .06s ease, background-color .2s ease;
+}
+.button:hover { background-color: var(--primary-500) !important; }
+.button:active { transform: translateY(1px); }
+.button.negative { background-color: transparent !important; color: var(--text) !important; border-color: var(--primary-600) !important; }
+.button.negative:hover { background-color: var(--primary-600) !important; color: #ffffff !important; }
+h1, h2, h3 { color: var(--text) !important; letter-spacing: 0; }
+.post_card .title { color: var(--text) !important; font-weight: 700; }
+.user_icon_role, .role, .user_role { background-color: var(--role-green) !important; color: #ffffff !important; }
+header a { color: var(--text) !important; } header a:hover { color: #333333 !important; }
+
+@import './_vars.css';
+
+@import './header.css';
+@import './main_page.css';
+@import './post_page.css';
+@import './category_page.css';
+@import './user_page.css';
+
+@import './elements/user_icon.css';
+@import './elements/tooltip.css';
+@import './elements/page_index.css';
+@import './elements/post_card.css';
+@import './elements/filters.css';
+@import './elements/category_item.css';
+@import './elements/category_card.css';
+@import './elements/slider.css';
+@import './elements/forms.css';
+@import './elements/user_card.css';
+
+body {
+    margin: 0;
+    padding: 0 6vw 0;
+    background-color: var(--white-color);
+    color: var(--black-color);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+}
+
+body a {
+    color: var(--black-color);
+    text-decoration: none;
+}
+
+/* buttons */
+
+.button {
+    border: 2px solid var(--dark-green-color);
+    border-radius: 40px;
+    background-color: var(--dark-green-color);
+    padding: 5px 15px;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: white;
+}
+
+.button:hover {
+    background-color: white;
+    color: var(--dark-green-color);
+}
+
+.button.negative {
+    background-color: white;
+    color: var(--dark-green-color);
+}
+
+.button.negative:hover {
+    background-color: var(--dark-green-color);
+    color: white;
+}
+
+/* like */
+
+.like_outer {
+    font-size: 18px;
+    color: var(--dark-green-color);
+}
+
+.like_outer:hover {
+    color: var(--green-color);
+}
+
+.like_outer.inactive {
+    color: var(--grey-color);
+}
+
+/* h2 */
+
+h2 {
+    font-size: 34px;
+}
+
+/* messages */
+
+.main_message {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.small_title {
+    margin: 10px 0;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--dark-green-color);
+}
+
+.message {
+    margin: 3px 0;
+}
+
+.message.error {
+    color: var(--maroon-color);
+}
+
+.message.success {
+    color: var(--green-color);
+}
+
+/* display_center */
+
+.display_center {
+    display: flex;
+    justify-content: space-around;
+}
+
+.display_center.hr {
+    border-bottom: 1px solid var(--green-color);
+}
+
+.no_hr {
+    border: none;
+}
+
+
+
+/* === Profile: center avatar & name === */
+.profile_page .user_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.profile_page .user_container .user_icon_outer img {
+  display: block;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.profile_page .user_container .info { text-align: center; }
+
+
+
+/* --- Profile/UserPosts title without green stripe --- */
+.section_title {
+  margin: 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.small_title {
+  all: unset;
+  display: block;
+  margin: 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+
+/* --- Pretty Update Profile form --- */
+.profile_form { display: grid; grid-row-gap: 16px; }
+.profile_form .form_row { display: grid; grid-row-gap: 8px; }
+.profile_form .two_cols { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 16px; }
+.profile_form .form_actions { display: flex; justify-content: flex-start; margin-top: 8px; }
+.profile_form label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.profile_form input[type="text"],
+.profile_form input[type="email"],
+.profile_form input[type="password"],
+.profile_form input[type="file"],
+.profile_form .select_role .select__control {
+  height: 40px;
+}
+.profile_form .select_role .select__control { border-radius: 8px; border-color: #ccc; }
+.profile_form .error { color: #b00020; font-size: 12px; }
+
+
+
+/* --- Tweaks: center file input + input padding --- */
+.profile_form input[type="text"],
+.profile_form input[type="email"] {
+  padding-left: 12px;
+}
+.profile_form .file_row { display: flex; flex-direction: column; }
+.profile_form .file_row input[type="file"] { margin: 0 auto; }
+
+
+
+/* --- Password padding & centered file input (tune) --- */
+.profile_form input[type="password"] {
+  padding-left: 12px;
+}
+.profile_form .file_row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.profile_form .file_row input[type="file"] {
+  display: block;
+  margin: 0;
+  align-self: center;
+  width: auto;
+}
+
+/* убираем разделитель в профиле */
+.user_page hr,
+.user_page .divider,
+.user_page .line,
+.user_page .h_line,
+.user_page .bottom_line,
+.user_page .profile_separator {
+  border: none !important;
+  background: transparent !important;
+  height: 0 !important;
+  margin: 0 !important;
+}
+

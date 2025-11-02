@@ -1,0 +1,392 @@
+@import './_vars.css';
+
+.post_page {
+    margin-top: 20px;
+}
+
+.post_page h2 {
+    margin: 10px 0;
+    color: var(--dark-green-color);
+}
+
+.post_page .button_outer {
+    display: flex;
+    align-items: center;
+}
+
+.post_page .update,
+.post_page .create {
+    margin-right: 20px;
+}
+
+/* images */
+
+.post_page .post_images_container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.post_page .post_images_outer {
+    width: 200px;
+    height: fit-content;
+    transition: transform 0.5s;
+}
+
+.post_page .post_images_outer:not(:nth-last-of-type(1)) {
+    margin-right: 10px;
+}
+
+.post_page .post_images_outer:hover {
+    transform: scale(1.05);
+}
+
+.post_page .post_images_outer.last::after {
+    content: attr(data-content);
+    z-index: 1;
+    position: absolute;
+    margin: auto;
+    padding: 2px 5px;
+    background-color: white;
+    border-radius: 3px;
+    font-size: 10px;
+    color: black;
+}
+
+.post_page .post_images_outer img {
+    width: 100%;
+    height: auto;
+}
+
+.post_page .post_images_outer.last img {
+    opacity: 0.4;
+}
+
+/* post_comments */
+
+.post_comments_outer .small_message {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--green-color);
+}
+
+.post_comments_outer .more_comments {
+    margin-bottom: 20px;
+    text-align: center;
+    text-decoration: underline;
+    color: var(--dark-green-color);
+    cursor: pointer;
+}
+
+.post_comments_outer .more_comments:hover {
+    color: var(--green-color);
+}
+
+/* create_comment_outer */
+
+.create_comment_outer {
+    margin-bottom: 40px;
+}
+
+.create_comment_outer textarea {
+    margin: 10px 0;
+}
+
+.create_comment_outer .upload_files_container {
+    margin-top: 15px;
+}
+
+.create_comment_outer .button.create {
+    margin-top: 15px;
+}
+
+/* update_post */
+
+.update_post .category_filter {
+    margin-bottom: 10px;
+}
+
+
+/* threaded comments */
+.post_comments_outer .comment_thread { border-left: 1px solid rgba(0,0,0,0.06); margin-left: 8px; padding-left: 8px; }
+
+
+/* --- Pretty comment boxes --- */
+.comment_box {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.comment_box .button_container.for_comment .like_outer {
+  cursor: pointer;
+}
+.comment_box .content {
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+/* Indentation guide for threads */
+.post_comments_outer .comment_thread,
+.post_comments_outer .comment_box {
+  position: relative;
+}
+.post_comments_outer .comment_box::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 2px;
+}
+
+
+/* --- Pretty comment boxes --- */
+.comment_box {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.comment_box .button_container.for_comment .like_outer { cursor: pointer; }
+.comment_box .content { white-space: pre-wrap; line-height: 1.45; }
+
+/* Thread visualization */
+.post_comments_outer .comment_thread,
+.post_comments_outer .comment_box { position: relative; }
+.post_comments_outer .comment_box::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 2px;
+}
+
+
+/* === Modern comment boxes (v8) === */
+.comment_box {
+  background: #fdfdfd;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.05),
+    0 8px 24px rgba(0,0,0,0.04);
+  padding: 14px 16px;
+  margin: 12px 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.comment_box:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.06),
+    0 12px 28px rgba(0,0,0,0.05);
+}
+
+.comment_box .content {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #222;
+  white-space: pre-wrap;
+}
+
+.comment_box .button_container.for_comment .like_outer {
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s;
+}
+
+.comment_box .button_container.for_comment .like_outer:hover {
+  color: #111;
+}
+
+/* Thread connector line */
+.comment_thread {
+  position: relative;
+}
+
+.comment_thread::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 2px;
+}
+
+.comment_thread > .comment_box {
+  position: relative;
+  z-index: 1;
+  margin-left: 20px;
+}
+
+
+/* === Match comment boxes to input form look === */
+.comment_box {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1.5px solid rgba(78,114,98,0.35); /* based on --green-color */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+.comment_box .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.comment_box .content {
+  background: #fff;
+  border-radius: 14px;
+  /* mimic textarea padding */
+  padding: 6px 2px 0 0;
+  /* keep text look clean */
+  font-size: 15px;
+  line-height: 1.6;
+  color: #222;
+}
+
+/* tweak reply icon alignment */
+.comment_box .button_container.for_comment .like_outer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 28px;
+  border-radius: 14px;
+  transition: background 0.2s ease;
+}
+.comment_box .button_container.for_comment .like_outer:hover {
+  background: rgba(78,114,98,0.08);
+}
+
+/* Align thread connector to match rounded card */
+.comment_thread::before {
+  left: 12px;
+}
+.comment_thread > .comment_box {
+  margin-left: 28px;
+}
+
+
+/* Override default post_card border for comment cards */
+.post_card.comment_card.comment_box {
+  border: 1.5px solid rgba(78,114,98,0.35);
+  border-bottom: 1.5px solid rgba(78,114,98,0.35);
+  background: #fdfdfd;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04);
+}
+
+
+/* === v11: Single thread line and right-centered Reply icon === */
+
+/* 1) Only one vertical line per thread, remove per-card lines */
+.comment_box::before {
+  display: none !important;
+}
+
+/* Single thread guide */
+.comment_thread {
+  position: relative;
+}
+.comment_thread::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(78,114,98,0.15);
+  border-radius: 2px;
+}
+
+/* 2) Place Reply icon to the right middle of the card */
+.comment_box {
+  position: relative; /* for absolute positioning of actions */
+}
+.comment_box .button_container.for_comment {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+.comment_box .button_container.for_comment .like_outer {
+  background: transparent;
+  border: none;
+  opacity: 0.65;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.comment_box .button_container.for_comment .like_outer:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+
+/* === v12: Single global thread line and gap in comment form === */
+
+/* Remove multiple thread lines, keep only first */
+.comment_thread:not(:first-of-type)::before {
+  display: none !important;
+}
+
+/* Gap between textarea and submit button */
+.create_comment form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+/* === v13: hard override lines + spacing === */
+
+/* Make comments container relative, draw ONE line for the whole block */
+.post_comments_outer {
+  position: relative;
+}
+
+/* Kill any per-thread/per-card lines decisively */
+.post_comments_outer .comment_thread { border-left: none !important; }
+.post_comments_outer .comment_thread::before { display: none !important; }
+.post_comments_outer .comment_box::before { display: none !important; }
+
+/* Ensure cards don't sit under the line visually */
+.post_comments_outer .comment_thread > .comment_box {
+  margin-left: 28px !important;
+}
+
+/* Spacing between textarea and button even without <form> wrapper */
+.create_comment {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.create_comment .actions,
+.create_comment .button_outer { margin-top: 0; } /* rely on gap instead */
+
+
+/* === OVERRIDE: remove box around comments container to avoid stray line === */
+.post_comments_outer {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.post_comments_outer .title {
+  border: none !important;
+}
+

@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: usof_db
+    environment:
+      MYSQL_DATABASE: usof
+      MYSQL_USER: usof
+      MYSQL_PASSWORD: usofpass
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    container_name: usof_backend
+    env_file:
+      - ./backend/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/logs:/app/logs
+
+  frontend:
+    build: ./frontend
+    container_name: usof_frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:8080"
+    # The frontend is already configured to talk to http://localhost:3000
+    # via src/const.js (SERVER_URL). No extra envs required.
+
+volumes:
+  db_data:

@@ -1,0 +1,523 @@
+/* base styles */
+
+
+/* === CategorySelect — polished dropdown to match site style === */
+.order_by_container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.order_by_container label {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #cfd3dc;
+  font-size: 0.95rem;
+}
+
+.select_outer {
+  position: relative;
+  display: inline-block;
+}
+
+.select_button {
+  background: linear-gradient(180deg, #23252a 0%, #1b1d21 100%);
+  color: #e9ecf1;
+  border: 1px solid #343842;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.select_button:hover {
+  background: linear-gradient(180deg, #262a30 0%, #1f2227 100%);
+  border-color: #49515f;
+}
+
+.select_button .arrow {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  transform: translateY(1px);
+}
+
+.select_outer.open .select_button {
+  background: linear-gradient(180deg, #2a2d33 0%, #23262b 100%);
+  border-color: #5a6476;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+
+.select_dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  background: #16181c;
+  border: 1px solid #2f333b;
+  border-radius: 10px;
+  min-width: 180px;
+  max-height: 280px;
+  overflow-y: auto;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+  animation: catSelectFade 120ms ease-in-out;
+}
+
+@keyframes catSelectFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.select_option {
+  padding: 10px 12px;
+  color: #d7dbe3;
+  cursor: pointer;
+  font-size: 0.92rem;
+  user-select: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.select_option:hover {
+  background: #22262d;
+}
+
+.select_option.active {
+  background: #0d4bff;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Scrollbar aesthetic */
+.select_dropdown::-webkit-scrollbar { width: 8px; }
+.select_dropdown::-webkit-scrollbar-thumb { background-color: #2f333b; border-radius: 6px; }
+.select_dropdown::-webkit-scrollbar-thumb:hover { background-color: #3a3f49; }
+
+
+
+/* === CategorySelect (light theme) === */
+.order_by_container label { color: #111827; }
+.select_button {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d0d5dd;
+  box-shadow: none;
+}
+.select_button:hover { background: #ffffff; border-color: #9bbcff; }
+.select_outer.open .select_button { border-color: #9bbcff; }
+.select_dropdown { background: #ffffff; border-color: #e5e7eb; }
+.select_option { color: #111827; }
+.select_option:hover { background: #f1f5f9; }
+.select_option.active { background: #e6f2ff; color: #111827; }
+
+
+
+/* === Light style for filters === */
+.order_by_container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.order_by_container label {
+  color: #111827; /* black-ish */
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+.segmented {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg_btn {
+  background: #ffffff;
+  color: #111827;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: .95rem;
+  transition: background .15s ease, color .15s ease;
+}
+.seg_btn + .seg_btn {
+  border-left: 1px solid #e5e7eb;
+}
+.seg_btn:hover {
+  background: #f1f5f9;
+}
+.seg_btn.active {
+  background: #e6f2ff;  /* gentle blue */
+  color: #111827;
+  font-weight: 600;
+}
+
+/* CategorySelect light theme overrides */
+.select_button {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d0d5dd;
+  box-shadow: none;
+}
+.select_button:hover { background: #ffffff; border-color: #9bbcff; }
+.select_outer.open .select_button { border-color: #9bbcff; }
+.select_dropdown { background: #ffffff; border-color: #e5e7eb; }
+.select_option { color: #111827; }
+.select_option:hover { background: #f1f5f9; }
+.select_option.active { background: #e6f2ff; color: #111827; }
+
+
+/* MainPage layout for single-shot feed */
+.main_page .filters_bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.create_btn {
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid #111827;
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.create_btn:hover {
+  background: #0d4bff;
+  border-color: #0d4bff;
+}
+
+.posts_list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .posts_list { grid-template-columns: 1fr 1fr; }
+}
+
+
+/* === v31: one-column posts and floating Create Post button === */
+.posts_list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create_fab {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  background: #e6f2ff;     /* gentle blue */
+  color: #0d4bff;
+  border: 1px solid #0d4bff;
+  border-radius: 9999px;    /* pill */
+  padding: 10px 18px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.create_fab:hover {
+  background: #0d4bff;
+  color: #ffffff;
+  border-color: #0d4bff;
+  box-shadow: 0 10px 28px rgba(13,75,255,0.35);
+  transform: translateY(-1px);
+}
+
+.create_fab {
+  background: #dbeafe; /* light blue like active chip */
+  color: #0f172a;      /* dark text for contrast */
+  border: 1px solid #bfdbfe;
+  border-radius: 9999px;
+}
+.create_fab:hover {
+  background: #dbeafe;
+  color: #0f172a;
+  border-color: #bfdbfe;
+}
+
+
+/* v33: perfect round FAB and clickable */
+.create_fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% !important; /* perfect circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  background: #dbeafe; /* light blue */
+  color: #0f172a;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.create_fab:hover {
+  background: #dbeafe;
+  color: #0f172a;
+  border-color: #bfdbfe;
+}
+
+
+/* v43: Edit button on post page */
+.btn_edit_post {
+  display: inline-block;
+  margin: 8px 0 0 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #0d4bff;
+  background: #e6f2ff;
+  color: #0d4bff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn_edit_post:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(13,75,255,.18);
+}
+
+/* v48: Title row and edit button */
+.post_title_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+
+/* v50: theme accent and overrides */
+:root {
+  --accent-color: #5cc9f5;
+}
+
+/* Edit button: blue bg, black text */
+.btn_edit_post {
+  background-color: var(--accent-color);
+  color: #000 !important;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+.btn_edit_post:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Global text/link/icon accents moved from green to accent */
+a, .link, .text_success, .status_active, .like_count,
+.icon_like_active, .icon_verified, .badge-success {
+  color: var(--accent-color) !important;
+}
+.btn-success, button.success, .bg-success {
+  background-color: var(--accent-color) !important;
+  color: #000 !important;
+  border-color: var(--accent-color) !important;
+}
+
+/* Common alert/notice greens -> accent shades */
+.alert-success, .notice-success {
+  border-color: #5cc9f5 !important;
+  background-color: #eaf7fe !important;
+  color: #043b4a !important;
+}
+
+
+/* v51: unify theme accents to blue */
+:root {
+  --accent-color: #5cc9f5;
+  --accent-bg: #eaf7fe;
+  --accent-text-on-bg: #000;
+}
+
+.user_icon_role {
+  background: var(--accent-color) !important;
+  color: var(--accent-text-on-bg) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.category {
+  color: var(--accent-color) !important;
+  border: 1px solid var(--accent-color) !important;
+  background: var(--accent-bg) !important;
+}
+.category:hover {
+  filter: brightness(0.96);
+}
+
+.btn_edit_post {
+  background-color: var(--accent-color) !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all .2s ease-in-out;
+}
+.btn_edit_post:hover {
+  opacity: .9;
+  transform: translateY(-1px);
+}
+
+.post_card .delete_button,
+.post_card .delete,
+.post_card .btn_delete,
+.post_card .icon_delete,
+.post_card .trash,
+.post_card .fa-trash,
+.post_card .icon-trash {
+  color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  background: transparent !important;
+}
+.post_card .delete_button:hover,
+.post_card .btn_delete:hover {
+  background: var(--accent-bg) !important;
+}
+.post_card .delete_button svg,
+.post_card .icon_delete svg,
+.post_card .trash svg {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+
+/* v52: stronger specificity for blue accent on roles, categories list and delete icons */
+body .user_icon_role,
+.users_list .user_card .user_icon_role,
+.users_page .user_icon_role,
+.user_card .role,
+.user_role,
+.role_badge,
+.role-label,
+.badge.role,
+.badge-success {
+  background: var(--accent-color) !important;
+  color: var(--accent-text-on-bg) !important;
+  border-color: var(--accent-color) !important;
+}
+
+/* Categories page list (titles, underlines, delete/trash icons) */
+body .categories_list a,
+body .categories_list .category_title,
+body .categories_page .category_title,
+body .categories .category_title,
+body .all_categories_page .category_title,
+body .category_row a,
+body .category_item a {
+  color: var(--accent-color) !important;
+}
+body .categories_list .category_row,
+body .categories_page .category_row,
+body .category_row,
+body .category_item {
+  border-color: var(--accent-color) !important;
+}
+
+/* Delete icons/buttons globally */
+body .delete_button,
+body .btn_delete,
+body .delete,
+body .icon_delete,
+body .trash,
+body .fa-trash,
+body .icon-trash,
+body .category_row .trash,
+body .post_card .trash,
+body .users_list .trash {
+  color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  background: transparent !important;
+}
+body .delete_button:hover,
+body .btn_delete:hover {
+  background: var(--accent-bg) !important;
+}
+body .delete_button svg,
+body .icon_delete svg,
+body .trash svg {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* Links that may still be green */
+body a,
+body a:visited {
+  --_accent: var(--accent-color);
+}
+
+
+/* v53: categories text/lines, users text, pagination accent */
+:root {
+  --accent-color: #5cc9f5;
+  --accent-bg: #eaf7fe;
+  --accent-text-on-bg: #000;
+}
+
+/* Categories page: link text and bottom lines */
+body .categories_list a,
+body .categories_list .category_title,
+body .categories_page a,
+body .all_categories_page a,
+body .category_row a,
+body .category_item a {
+  color: var(--accent-color) !important;
+}
+/* lines/underlines */
+body .categories_list .category_row,
+body .categories_page .category_row,
+body .category_row,
+body .category_item,
+body .categories_list hr,
+body .categories_list .divider {
+  border-color: var(--accent-color) !important;
+}
+
+/* Users page: user name/login/rating */
+body .users_list .user_card a,
+body .users_list .user_card .user_login,
+body .users_list .user_card .user_name,
+body .users_list .user_card .user_rating,
+body .users_page .user_card a,
+body .user_card .user_login,
+body .user_card .user_name,
+body .user_card .user_rating {
+  color: var(--accent-color) !important;
+}
+
+/* Pagination current page badge */
+body .pagination .page,
+body .pagination .page-number,
+body .page .page-number,
+body .pagination .active,
+body .pagination .current {
+  background: var(--accent-color) !important;
+  color: var(--accent-text-on-bg) !important;
+  border-color: var(--accent-color) !important;
+}
